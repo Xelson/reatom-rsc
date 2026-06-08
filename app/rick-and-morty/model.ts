@@ -5,11 +5,13 @@ import {
   withAsyncData,
   withSearchParams,
   wrap,
+  withCache,
+  schedule,
 } from "@reatom/core";
-import { throwAbortOnHydration, withSsr } from "../reatom-rsc";
+import { withSsr } from "../reatom-rsc";
 
 export const page = reatomNumber(1, "fetchEpisodes.page").extend(
-  withSearchParams("page", (page) => Number(page)),
+  withSearchParams("page", Number),
 );
 
 type Response = {
@@ -19,12 +21,14 @@ type Response = {
 
 export const fetchEpisodes = computed(async () => {
   const p = page();
-  throwAbortOnHydration();
 
   const response = await wrap(
-    fetch(`https://rickandmortyapi.com/api/episode?page=${p}`),
+    schedule(() => fetch(`https://rickandmortyapi.com/api/episode?page=${p}`)),
   );
   return wrap(response.json()) as Promise<Response>;
-}, "fetchEpisodes").extend(withAsyncData());
+}, "fetchEpisodes").extend(
+  withAsyncData(),
+  withCache({ withPersist: withSsr }),
+);
 
 fetchEpisodes.data.extend(withSsr(fetchEpisodes.data.name));

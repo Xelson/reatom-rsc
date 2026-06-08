@@ -9,9 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@reatom/core": "^1000.15.2",
-    "@reatom/react": "^1000.2.2",
-    "next": "16.1.1",
+    "@reatom/core": "^1001.1.0",
+    "@reatom/react": "^1001.0.0",
+    "next": "16.2.7",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
